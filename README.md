@@ -19,9 +19,9 @@ The project is developed in three steps:
 2. **Transfer learning.** A ResNet18 pre-trained on ImageNet is adapted to the task by first training a new classification head and then fine-tuning the whole network. On top of this baseline, we test on-the-fly data augmentation and deeper classification heads.
 3. **Cost-optimal decision rule.** Instead of training a new model, we reuse the probabilities $\hat{p}_j$ estimated by the classifiers and replace the usual rule, which assigns each coin to its most probable class, with the one that minimizes the expected cost,
 
-   $$
+   ```math
    h(\mathbf{x}) = \underset{c}{\arg\min} \sum_{j} \hat{p}_j \, \lvert v_c - v_j \rvert,
-   $$
+   ```
 
    where $v_c$ is the face value of class $c$. For comparison, we also train a model that directly minimizes the expected cost.
 
@@ -34,11 +34,15 @@ $$
 
 so that correctly classified coins contribute zero. The table below summarizes the main results.
 
+<div align="center">
+
 | Model | Test accuracy | MMC |
 |---|---|---|
 | Logistic regression (rotation augmentation) | 62.5% | 0.1672 € |
 | Logistic regression + cost-optimal rule | 56.2% | 0.1588 € |
 | ResNet18, fine-tuned + augmentation | **95.6%** | **0.0078 €** |
+
+</div>
 
 The logistic regression relies heavily on color: it easily tells copper, gold-colored and bimetallic coins apart, but struggles to distinguish the denominations within each of these groups, especially among the copper ones. The fine-tuned CNN makes only 7 errors out of 160, and every one of them stays within the correct group. Adopting the cost-optimal decision rule lowers the MMC of the logistic regression at the price of a lower accuracy. For the CNN, whose predictions are already very accurate, the two rules give identical results, as expected.
 
